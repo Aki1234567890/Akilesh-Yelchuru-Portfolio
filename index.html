@@ -13,6 +13,34 @@
     <link rel="stylesheet" href="typography.css" />
     <link rel="stylesheet" href="project-details.css?v=portrait-20260808" />
     <link rel="stylesheet" href="portrait-fix.css?v=portrait-size-20260808" />
+    <style>
+        #top, #top .hero-art { background: #050505; }
+        #top::before, #top::after, #top .hero-art::before, #top .hero-art::after,
+        #top .hero-glow, #top .hero-scanline, #top .hero-established { display:none; }
+        #top .hero-metalmark {
+            inset: 52% auto auto 72%;
+            width: 82%; height: 95%; max-width: none;
+            translate: -50% -50%; transform:none !important;
+            filter:none; background:none;
+        }
+        #top .hero-copy { width: 40%; }
+        #top #hero-title {
+            font-size: 60px; line-height: 1; letter-spacing: 0;
+            font-weight: 500; text-transform: uppercase;
+        }
+        #top .hero-copy p { max-width: 38ch; font-size: 16px; line-height: 1.4; }
+        #top .hero-actions { flex-wrap: wrap; }
+        @media (max-width: 1050px) {
+            #top #hero-title { font-size: 42px; }
+        }
+        @media (max-width: 760px) {
+            #top { display:block; padding: 90px 20px 80px; height:auto; }
+            #top .hero-art { position:relative; inset:auto; height: 36svh; width:100%; opacity:1; }
+            #top .hero-metalmark { inset:50% auto auto 50%; width:130%; height:100%; }
+            #top .hero-copy { position: relative; inset:auto; width:100%; padding:0; margin:16px 0; transform:none; }
+            #top #hero-title { font-size: 36px; }
+        }
+    </style>
 </head>
 <body>
     <header class="top-nav" aria-label="Portfolio navigation">
