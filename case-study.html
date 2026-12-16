@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Projects | Akilesh Yelchuru</title>
+<link rel="stylesheet" href="typography.css">
+<style>
+body{margin:0;background:#080808;color:#fafafa;font:17px/1.55 Arial,sans-serif}
+main{width:min(90%,1024px);margin:auto;padding:40px 0}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,small,dt{color:#ff9146}
+header,footer,dl{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+header,dl{border-bottom:1px solid #333;padding-bottom:28px}
+article{padding:64px 0}
+small,dt,h2{font:600 14px monospace;text-transform:uppercase}
+h1{font:500 64px/1.06 Arial,sans-serif;margin:20px 0 40px;overflow-wrap:anywhere}
+dl>div{flex:1 1 220px}dd{margin:8px 0 0}
+h2{margin-top:42px;color:#ff9146}p{max-width:68ch;font-size:20px}
+footer{border-top:1px solid #333;padding-top:24px}
+@media(max-width:650px){h1{font-size:36px}p{font-size:17px}article{padding:36px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./">Akilesh Yelchuru</a><a href="./#selected-list">&larr; Selected Projects</a></header>
+<article>
+<small></small><h1>Project not found</h1>
+<section hidden>
+<dl><div><dt>Role</dt><dd id="role"></dd></div><div><dt>Organization</dt><dd id="org"></dd></div><div><dt>Status</dt><dd id="status"></dd></div></dl>
+<h2>Overview</h2><p id="overview"></p>
+</section>
+</article>
+<footer></footer>
+</main>
+<script>
+const projects = [
+  {
+    "key": "raptor",
+    "title": "Project RAPTOR",
+    "role": "Aerodynamics Lead Engineer",
+    "org": "Florida Institute of Technology | Senior Design",
+    "status": "Preliminary design and development",
+    "overview": "RAPTOR explores rocket-assisted delivery of an autonomous UAV for rapid aerial reconnaissance, disaster response and access to difficult terrain. The complete system integrates a delivery vehicle, payload deployment, rocket recovery, UAV propulsion, autonomous stabilization, target observation, communications and data collection. The objectives are integrated and remain subject to flight demonstration."
+  },
+  {
+    "key": "lunabotics",
+    "title": "NASA Lunabotics Rover",
+    "role": "Structures Lead; former Mechanical Systems Engineer",
+    "org": "Panther Robotics | Florida Tech",
+    "status": "Physical prototype development and testing",
+    "overview": "A terrestrial competition rover explores lunar regolith traversal, excavation, material transport and deposition. Loose granular terrain introduces traction, sinkage, slip, power and load-path challenges. Quad-screw mobility and an excavation system are integrated within a restrictive mass and power envelope. This is not a lunar flight rover."
+  },
+  {
+    "key": "panther-rocket-lab",
+    "title": "Panther Rocket Lab",
+    "role": "Aerodynamics and Propulsion Engineer",
+    "org": "Florida Institute of Technology",
+    "status": "Developmental flight testing",
+    "overview": "The collegiate experimental rocket program develops progressively higher-altitude vehicles toward a long-term Karman-line objective (approximately 100 km). Developmental launches support telemetry collection, flight-performance assessment and simulation-to-flight correlation."
+  },
+  {
+    "key": "bifrost",
+    "title": "Project BIFROST",
+    "role": "Lead Systems Engineer; Proposal Review Chair",
+    "org": "NASA L'SPACE NPWEE",
+    "status": "Technology proposal / conceptual development",
+    "overview": "A hybrid lunar positioning, navigation and timing (PNT) architecture combines orbiting nodes and surface beacons to reduce reliance on Earth-based Deep Space Network services. Target applications include polar exploration, astronauts, surface vehicles and orbital spacecraft. Orbital nodes provide wider coverage; local beacons improve localized navigation. The proposed network considers ranging modes, sensor fusion and distributed corrections."
+  },
+  {
+    "key": "venus-aerobot",
+    "title": "Venus Aerobot",
+    "role": "Mechanical, Thermal and CDH Engineer",
+    "org": "NASA L'SPACE Mission Concept Academy",
+    "status": "Preliminary Design Review",
+    "overview": "A low-mass atmospheric exploration platform is conceived for the demanding Venus environment, integrating scientific payloads, mechanical structure, thermal protection, power, communications and command-and-data-handling (CDH). The design considers spacecraft mass, volume, materials, survivability and interfaces."
+  },
+  {
+    "key": "orbit-optimization",
+    "title": "Low-Thrust LEO-to-GEO Transfer",
+    "role": "Complete MATLAB software development and integration (reported)",
+    "org": "Florida Tech | AEE 4263 Space Flight Mechanics",
+    "status": "Completed numerical simulation",
+    "overview": "A continuous electric-propulsion transfer raises a spacecraft from inclined 250 km low Earth orbit to near-equatorial GEO while reducing eccentricity and inclination. The coupled seven-state ECI model integrates position, velocity and mass; thrust feedback, mass depletion and mission constraints are propagated together."
+  },
+  {
+    "key": "adcs",
+    "title": "Satellite Attitude Control",
+    "role": "Complete MATLAB software development and integration (reported)",
+    "org": "Florida Tech | AEE 4807 Space Vehicle Control",
+    "status": "Integrated computational simulation",
+    "overview": "A six-satellite constellation represents an observation mission targeting a moving Airbus Beluga. The mission sequence involves nominal sun pointing, predictive slew, tracking, an image-event flag, storage and modeled downlink. It integrates orbit/target geometry, rigid-body control, reaction wheel constraints and communication routing."
+  },
+  {
+    "key": "glider",
+    "title": "High-Performance Glider",
+    "role": "Aerodynamic and Mechanical Designer",
+    "org": "Florida Tech",
+    "status": "Physical prototype and testing",
+    "overview": "A lightweight unpowered fixed-wing glider seeks aerodynamic efficiency and horizontal range under limited energy, geometry and structural constraints. The design integrates wing, fuselage, stabilizers, composite support and mass distribution; low-Reynolds-number behavior influences airfoil performance."
+  },
+  {
+    "key": "nar-l1",
+    "title": "NAR Level 1 Certification",
+    "role": "Independent Designer and Builder",
+    "org": "National Association of Rocketry",
+    "status": "Certification achieved",
+    "overview": "An independent rocket certification required design, fabrication, preflight verification, successful physical flight and safe recovery. The emphasis was reliable operation rather than maximum altitude."
+  },
+  {
+    "key": "self-balancing-rocket",
+    "title": "Self-Balancing Rocket",
+    "role": "Mechanical and Controls Developer",
+    "org": "Independent engineering project",
+    "status": "Ongoing concept and prototype development",
+    "overview": "A personal engineering project investigates maintaining a commanded orientation through inertial sensing, embedded feedback and electromechanical actuation. The project connects rigid-body dynamics, sensor estimation, real-time software and mechanical design."
+  },
+  {
+    "key": "vex-u-robotics",
+    "title": "VEX U Robotics",
+    "role": "Mechanical Systems Engineer",
+    "org": "Florida Tech collegiate robotics",
+    "status": "Competitive hardware development",
+    "overview": "Competitive robotics requires mechanical, electrical and software systems to perform repeated tasks under size, actuator, game-rule, power and maintenance constraints. Reliability, maintainability, packaging and repair speed are central in competition."
+  },
+  {
+    "key": "vex-u-spin-up",
+    "title": "VEX Spin Up",
+    "role": "Mechanical Designer and Systems Integrator",
+    "org": "VEX competition robotics",
+    "status": "Competition hardware; dates to confirm",
+    "overview": "The competition robot integrates mobility, object collection, transfer and scoring mechanisms within a shared match environment. Repeated contact, loading and limited repair time require integrated performance, reliability and maintainability."
+  },
+  {
+    "key": "hubble-cad",
+    "title": "Hubble Space Telescope",
+    "role": "Complete CAD modeling and assembly (reported)",
+    "org": "Florida Tech | MEE 2024 Solids Modeling",
+    "status": "Completed native CAD deliverable",
+    "overview": "A complex space observatory is represented through individual parametric hardware models and hierarchical assemblies. The reference architecture includes telescope optics, spacecraft structural packaging, power generation, communications, attitude determination and scientific instrumentation. This is a geometric model, not an original functional or flight-certified telescope."
+  },
+  {
+    "key": "vise",
+    "title": "Mechanical Vise and Bench Clamp",
+    "role": "Complete CAD modeling and assembly (reported)",
+    "org": "Florida Tech | MEE 2024 Mini Project 4",
+    "status": "Completed CAD drawings",
+    "overview": "A workholding mechanism represents a stationary and moving jaw, guided translation and threaded rotary-to-linear actuation. A separate mounting clamp secures the mechanism to a support surface, emphasizing mechanical interfaces, thread geometry and functional alignment."
+  },
+  {
+    "key": "virtual-motor",
+    "title": "Virtual Motor Performance Tool",
+    "role": "MATLAB Software Developer (reported)",
+    "org": "Independent computational project",
+    "status": "Documented scope; implementation unverified",
+    "overview": "The proposed computational engineering application explores performance estimation and statistical variability. It connects deterministic predictions with uncertainty propagation to understand the influence of manufacturing and material variability on modeled outputs."
+  }
+];
+const slug = new URLSearchParams(location.search).get('id');
+const index = projects.findIndex(item => item.key === slug);
+if (index >= 0) {
+    const project = projects[index];
+    document.title = project.title + ' | Akilesh Yelchuru';
+    document.querySelector('small').textContent = 'Selected Projects / ' + String(index + 1).padStart(2,'0') + ' of ' + projects.length;
+    document.querySelector('h1').textContent = project.title;
+    for (const field of ['role','org','status','overview']) {
+        document.getElementById(field).textContent = project[field];
+    }
+    document.querySelector('section').hidden = false;
+    for (const step of [-1,1]) {
+        const item = projects[(index + step + projects.length) % projects.length];
+        const link = document.createElement('a');
+        link.href = '?id=' + item.key;
+        link.textContent = step < 0 ? '← ' + item.title : item.title + ' →';
+        document.querySelector('footer').append(link);
+    }
+}
+</script>
+</body>
+</html>
