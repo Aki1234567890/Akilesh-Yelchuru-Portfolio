@@ -40,6 +40,10 @@
             #top .hero-copy { position: relative; inset:auto; width:100%; padding:0; margin:16px 0; transform:none; }
             #top #hero-title { font-size: 36px; }
         }
+        #selected-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:0 32px; padding:32px 3% 64px; scroll-margin-top:110px; }
+        #selected-list a { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; padding:20px 0; color:white; text-decoration:none; border-bottom:1px solid #333; font-size:18px; }
+        #selected-list span { color:#ff9146; font:15px monospace; }
+        #selected-list a:is(:hover,:focus-visible) { color:#ff9146; border-color:currentColor; }
     </style>
 </head>
 <body>
@@ -203,10 +207,27 @@
                 <span class="section-kicker">02 / Projects</span>
                 <h2 id="project-index-title">Selected Projects</h2>
                 <p>
-                    How far can an unpowered glider fly? How much material can a rover move on a limited power budget?
+                    <a href="#selected-list" style="color:#ff9146">Browse all 15 projects &#8595;</a>
                 </p>
             </div>
 
+            <nav id="selected-list" aria-label="All selected projects">
+                <a href="case-study.html?id=raptor"><span>01</span>Project RAPTOR<span>&#8599;</span></a>
+                <a href="case-study.html?id=lunabotics"><span>02</span>NASA Lunabotics Rover<span>&#8599;</span></a>
+                <a href="case-study.html?id=panther-rocket-lab"><span>03</span>Panther Rocket Lab<span>&#8599;</span></a>
+                <a href="case-study.html?id=bifrost"><span>04</span>Project BIFROST<span>&#8599;</span></a>
+                <a href="case-study.html?id=venus-aerobot"><span>05</span>Venus Aerobot<span>&#8599;</span></a>
+                <a href="case-study.html?id=orbit-optimization"><span>06</span>Low-Thrust LEO-to-GEO Transfer<span>&#8599;</span></a>
+                <a href="case-study.html?id=adcs"><span>07</span>Satellite Attitude Control<span>&#8599;</span></a>
+                <a href="case-study.html?id=glider"><span>08</span>High-Performance Glider<span>&#8599;</span></a>
+                <a href="case-study.html?id=nar-l1"><span>09</span>NAR Level 1 Certification<span>&#8599;</span></a>
+                <a href="case-study.html?id=self-balancing-rocket"><span>10</span>Self-Balancing Rocket<span>&#8599;</span></a>
+                <a href="case-study.html?id=vex-u-robotics"><span>11</span>VEX U Robotics<span>&#8599;</span></a>
+                <a href="case-study.html?id=vex-u-spin-up"><span>12</span>VEX Spin Up<span>&#8599;</span></a>
+                <a href="case-study.html?id=hubble-cad"><span>13</span>Hubble Space Telescope<span>&#8599;</span></a>
+                <a href="case-study.html?id=vise"><span>14</span>Mechanical Vise and Bench Clamp<span>&#8599;</span></a>
+                <a href="case-study.html?id=virtual-motor"><span>15</span>Virtual Motor Performance Tool<span>&#8599;</span></a>
+            </nav>
             <div class="project-detail-stack" data-project-details>
                 <article class="project-detail-page" id="project-glider">
                     <div class="project-detail-visual project-detail-glider" aria-hidden="true">
