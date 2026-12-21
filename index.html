@@ -118,8 +118,43 @@
 
             <article class="motion-card card-main project-slot">
                 <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/robot-hand-v1-%203-alpha%20(1).webm"></video>
+                    id="hubble-cad" preload="none"
+                    style="width:100%;height:50%;object-fit:contain;background:#000;opacity:1;transform:none;pointer-events:none"
+                    poster="assets/hubble-cad.webp">
+                    <source src="assets/hubble-cad.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)" />
+                    <source src="assets/hubble-cad.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+                </video>
+                <script>
+                    (() => {
+                        const video = document.getElementById('hubble-cad');
+                        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+                        let visible = false;
+                        function sync() {
+                            if (!visible || document.hidden || reduced.matches) {
+                                video.pause();
+                            } else if (video.paused) {
+                                video.play().catch(() => {});
+                            }
+                        }
+                        video.autoplay = false;
+                        new IntersectionObserver(entries => {
+                            visible = entries[entries.length - 1].isIntersecting;
+                            sync();
+                        }).observe(video);
+                        document.addEventListener('visibilitychange', sync);
+                        const sources = Array.from(video.querySelectorAll('source'));
+                        function updateMotion() {
+                            for (const source of sources) {
+                                if (reduced.matches) source.remove();
+                                else video.append(source);
+                            }
+                            video.load();
+                            sync();
+                        }
+                        if (reduced.matches) updateMotion();
+                        reduced.addEventListener('change', updateMotion);
+                    })();
+                </script>
                 <div class="motion-project-copy">
                     <span class="project-mini-number">02</span>
                     <h2>CAD & Mechanical Design</h2>
