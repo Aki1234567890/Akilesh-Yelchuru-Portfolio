@@ -7,6 +7,8 @@
     <meta name="description" content="Aerospace engineering portfolio for Akilesh Yelchuru, focused on rocketry, robotics, simulation, CAD, controls, and mission systems." />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="project-cards.css" />
+    <link rel="stylesheet" href="capabilities.css" />
+    <script src="capabilities.js" defer></script>
     <link rel="stylesheet" href="location.css" />
     <link rel="stylesheet" href="nav.css" />
     <link rel="stylesheet" href="architecture.css" />
@@ -98,21 +100,14 @@
             </div>
         </section>
 
-        <section class="motion-grid project-card-grid" aria-label="Engineering capability categories">
-            <article class="motion-card card-identity project-slot">
-                <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/KEYCAPS-loop-01-.webm"></video>
+        <section class="motion-grid project-card-grid capabilities-five" aria-label="Engineering capability categories">
+<article class="motion-card card-identity project-slot">
+                <div class="capability-placeholder" aria-hidden="true"><span>01</span></div>
                 <div class="motion-project-copy">
                     <span class="project-mini-number">01</span>
-                    <h2>Simulation & Modeling</h2>
-                    <p>Modeling workflows for flight behavior, mechanical performance, mission trades, and early-stage design decisions before hardware is built.</p>
-                    <div class="mini-tag-row">
-                        <span>MATLAB</span>
-                        <span>Python</span>
-                        <span>OpenRocket</span>
-                        <span>Trade Studies</span>
-                    </div>
+                    <h2><a class="capability-link" href="capability.html?id=simulation">Simulation &amp; Analysis <span aria-hidden="true">&#8599;</span></a></h2>
+                    <p>Computational and analytical modeling of aerodynamic, structural, propulsion and orbital systems to evaluate performance and inform engineering decisions.</p>
+                    <div class="mini-tag-row"><span>MATLAB</span><span>ANSYS</span><span>OpenFOAM</span><span>CFD</span><span>FEA</span><span>6-DOF</span></div>
                 </div>
             </article>
 
@@ -157,82 +152,39 @@
                 </script>
                 <div class="motion-project-copy">
                     <span class="project-mini-number">02</span>
-                    <h2>CAD & Mechanical Design</h2>
-                    <p>Mechanical concept development, assembly design, part iteration, packaging, and design-for-build thinking across robotics and aerospace hardware.</p>
-                    <div class="mini-tag-row">
-                        <span>Fusion 360</span>
-                        <span>Siemens NX</span>
-                        <span>Assemblies</span>
-                        <span>Prototyping</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="motion-card card-wheel project-slot">
-                <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/skate-wheel-black-01_alpha.webm"></video>
-                <div class="motion-project-copy">
-                    <span class="project-mini-number">03</span>
-                    <h2>Aerodynamics & Flight Systems</h2>
-                    <p>Flight-focused engineering spanning stability, glide performance, drag reduction, trajectory prediction, recovery, and validation.</p>
-                    <div class="mini-tag-row">
-                        <span>CFD</span>
-                        <span>Stability</span>
-                        <span>Trajectory</span>
-                        <span>Recovery</span>
-                    </div>
+                    <h2><a class="capability-link" href="capability.html?id=cad">CAD &amp; Mechanical Design <span aria-hidden="true">&#8599;</span></a></h2>
+                    <p>Mechanical design, parametric modeling, structural development and assembly integration across aerospace and robotic hardware.</p>
+                    <div class="mini-tag-row"><span>Fusion 360</span><span>Siemens NX</span><span>Creo</span><span>Assemblies</span><span>Prototyping</span></div>
                 </div>
             </article>
 
             <article class="motion-card card-identity project-slot">
-                <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/KEYCAPS-loop-01-.webm"></video>
+                <div class="capability-placeholder" aria-hidden="true"><span>03</span></div>
                 <div class="motion-project-copy">
-                    <span class="project-mini-number">04</span>
-                    <h2>Controls & Data Systems</h2>
-                    <p>Control logic, sensor thinking, test data interpretation, and software-assisted analysis that connects design assumptions to measured behavior.</p>
-                    <div class="mini-tag-row">
-                        <span>Controls</span>
-                        <span>Telemetry</span>
-                        <span>Data Review</span>
-                        <span>Validation</span>
-                    </div>
+                    <span class="project-mini-number">03</span>
+                    <h2><a class="capability-link" href="capability.html?id=controls">Controls &amp; Data Systems <span aria-hidden="true">&#8599;</span></a></h2>
+                    <p>Dynamic system control, sensor integration, embedded logic and data processing for autonomous aerospace and robotic systems.</p>
+                    <div class="mini-tag-row"><span>Simulink</span><span>PID</span><span>ADCS</span><span>Sensors</span><span>Telemetry</span></div>
                 </div>
             </article>
 
             <article class="motion-card card-main project-slot">
-                <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/robot-hand-v1-%203-alpha%20(1).webm"></video>
+                <div class="capability-placeholder" aria-hidden="true"><span>04</span></div>
                 <div class="motion-project-copy">
-                    <span class="project-mini-number">05</span>
-                    <h2>Structural Analysis & FEA</h2>
-                    <p>Structural reasoning for aerospace and robotics builds, including load paths, stiffness, material choices, and simulation-ready component thinking.</p>
-                    <div class="mini-tag-row">
-                        <span>FEA</span>
-                        <span>Structures</span>
-                        <span>Load Paths</span>
-                        <span>Testing</span>
-                    </div>
+                    <span class="project-mini-number">04</span>
+                    <h2><a class="capability-link" href="capability.html?id=testing">Testing &amp; Validation <span aria-hidden="true">&#8599;</span></a></h2>
+                    <p>Experimental testing, instrumentation, performance measurement and model validation to assess engineering designs under real operating conditions.</p>
+                    <div class="mini-tag-row"><span>Instrumentation</span><span>DAQ</span><span>Flight Testing</span><span>Verification</span></div>
                 </div>
             </article>
 
             <article class="motion-card card-wheel project-slot">
-                <video class="card-visual" aria-hidden="true" autoplay muted loop playsinline disablepictureinpicture
-                    style="width:100%;height:50%;object-fit:contain;opacity:1;transform:none;pointer-events:none"
-                    src="https://stokt.b-cdn.net/skate-wheel-black-01_alpha.webm"></video>
+                <div class="capability-placeholder" aria-hidden="true"><span>05</span></div>
                 <div class="motion-project-copy">
-                    <span class="project-mini-number">06</span>
-                    <h2>Systems Engineering & Mission Design</h2>
-                    <p>Requirements, constraints, interfaces, subsystem coordination, and mission-level decisions that keep technical work aligned with the objective.</p>
-                    <div class="mini-tag-row">
-                        <span>Requirements</span>
-                        <span>Interfaces</span>
-                        <span>Mission Design</span>
-                        <span>Risk</span>
-                    </div>
+                    <span class="project-mini-number">05</span>
+                    <h2><a class="capability-link" href="capability.html?id=systems">Systems Engineering &amp; Mission Design <span aria-hidden="true">&#8599;</span></a></h2>
+                    <p>Requirements-driven system architecture, subsystem integration, mission planning and technical decision-making for complex engineering programs.</p>
+                    <div class="mini-tag-row"><span>Requirements</span><span>Trade Studies</span><span>FMEA</span><span>Integration</span><span>Mission Design</span></div>
                 </div>
             </article>
         </section>
@@ -246,6 +198,7 @@
                 </p>
             </div>
 
+            <div id="capability-filters" aria-label="Filter projects"></div>
             <nav id="selected-list" aria-label="All selected projects">
                 <a href="case-study.html?id=raptor"><span>01</span>Project RAPTOR<span>&#8599;</span></a>
                 <a href="case-study.html?id=lunabotics"><span>02</span>NASA Lunabotics Rover<span>&#8599;</span></a>

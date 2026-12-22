@@ -149,7 +149,7 @@ const promptButtons = document.querySelectorAll('[data-chat-prompt]');
 const responses = [
     {
         keywords: ['fea', 'structural', 'structure', 'load'],
-        text: 'Structural Analysis & FEA is the best category to start with. It connects to rocketry structures, load paths, simulation-ready components, and design validation.'
+        text: 'Simulation & Analysis includes structural FEA, load paths, aerodynamic modeling and numerical performance analysis.'
     },
     {
         keywords: ['cad', 'fusion', 'nx', 'mechanical', 'design'],
@@ -161,7 +161,7 @@ const responses = [
     },
     {
         keywords: ['glider', 'aero', 'aerodynamic', 'flight', 'cfd'],
-        text: 'Aerodynamics & Flight Systems links directly to the High-Performance Glider and rocket stability work: drag reduction, glide ratio, flight prediction, and validation.'
+        text: 'Simulation & Analysis includes glider aerodynamics and rocket stability work. CAD & Mechanical Design covers aircraft geometry; Testing & Validation covers documented physical testing.'
     },
     {
         keywords: ['robot', 'vex', 'shooter', 'flywheel'],

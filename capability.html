@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering capabilities | Akilesh Yelchuru</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="capabilities.css">
+<script src="project-records.js"></script>
+<script src="capabilities.js"></script>
+</head>
+<body><main class="capability-page">
+<a href="index.html#capabilities" style="color:#ff9146;text-decoration:none">&larr; Engineering capabilities</a>
+<nav aria-label="Capabilities"></nav>
+<div style="padding:30px 0"><span class="section-kicker" id="number"></span><h1></h1><p id="description"></p><p id="tags"></p></div>
+<section id="related" aria-label="Related projects"></section>
+</main>
+<script>
+const requested = categoryId(new URLSearchParams(location.search).get('id'));
+const active = capabilities.find(c => c[0] === requested) || capabilities[0];
+const [id,title,description,tags] = active;
+document.title = title + ' | Akilesh Yelchuru';
+document.querySelector('h1').textContent = title;
+document.querySelector('#number').textContent = String(capabilities.indexOf(active)+1).padStart(2,'0') + ' / Engineering capabilities';
+document.querySelector('#description').textContent = description;
+document.querySelector('#tags').textContent = tags.join('  /  ');
+for (const [key,label] of capabilities) {
+ const a=document.createElement('a');a.href='?id='+key;a.textContent=label;
+ if(key===id)a.setAttribute('aria-current','page');
+ document.querySelector('nav').append(a);
+}
+for(const p of projects.filter(p=>assignments[p.key]?.[id]).sort((a,b)=>Number(Object.keys(assignments[b.key])[0]===id)-Number(Object.keys(assignments[a.key])[0]===id))){
+ const a=document.createElement('a');a.className='capability-project';a.href='case-study.html?id='+p.key;
+ const small=document.createElement('small');small.textContent=(Object.keys(assignments[p.key])[0]===id?'Primary':'Related')+' / '+p.status;
+ const h=document.createElement('h2');h.textContent=p.title+' ↗';
+ const text=document.createElement('p');text.textContent=assignments[p.key][id];
+ a.append(small,h,text);document.querySelector('#related').append(a);
+}
+</script></body></html>
