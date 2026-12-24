@@ -1,0 +1,33 @@
+.legion-motion {
+    position: absolute;
+    inset: 0 0 50%;
+    display: grid;
+    place-items: center;
+    container-type: size;
+    pointer-events: none;
+}
+
+.legion-motion > * {
+    grid-area: 1 / 1;
+    display: block;
+    width: min(100cqw, 177.7778cqh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+                linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+}
+
+.legion-motion video,
+.legion-motion.is-playing img {
+    visibility: hidden;
+}
+
+.legion-motion.is-playing video {
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .legion-motion img { visibility: visible !important; }
+    .legion-motion video { visibility: hidden !important; }
+}
