@@ -47,7 +47,7 @@
         #selected-list span { color:#ff9146; font:15px monospace; }
         #selected-list a:is(:hover,:focus-visible) { color:#ff9146; border-color:currentColor; }
     </style>
-</head>
+<link rel="stylesheet" href="bifrost-motion.css"><script defer src="bifrost-motion.js"></script></head>
 <body>
     <header class="top-nav" aria-label="Portfolio navigation">
         <nav class="nav-shell">
@@ -192,7 +192,7 @@
             </article>
 
             <article class="motion-card card-wheel project-slot">
-                <div class="capability-placeholder" aria-hidden="true"><span>05</span></div>
+                <div class="bifrost-media" data-bifrost="card"><video muted loop playsinline preload="none" poster="assets/BIFROST.webp" aria-label="BIFROST lunar mission architecture animation"></video><img src="assets/BIFROST.webp" alt="BIFROST spacecraft above the Moon" loading="lazy" width="1920" height="1080"></div>
                 <div class="motion-project-copy">
                     <span class="project-mini-number">05</span>
                     <h2><a class="capability-link" href="capability.html?id=systems">Systems Engineering &amp; Mission Design <span aria-hidden="true">&#8599;</span></a></h2>

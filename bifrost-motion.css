@@ -1,0 +1,7 @@
+.bifrost-media {position:relative;aspect-ratio:16/9;width:100%}
+[data-bifrost="card"] {position:absolute;inset:0 0 50%;aspect-ratio:auto}
+.bifrost-media video,.bifrost-media img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bifrost-media video {opacity:0}
+.bifrost-media.playing video {opacity:1}
+.bifrost-media.playing img {visibility:hidden}
+@media(prefers-reduced-motion:reduce){.bifrost-media.playing video{opacity:0}.bifrost-media.playing img{visibility:visible}}

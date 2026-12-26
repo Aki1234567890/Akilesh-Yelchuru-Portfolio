@@ -19,7 +19,7 @@ h2{margin-top:42px;color:#ff9146}p{max-width:68ch;font-size:20px}
 footer{border-top:1px solid #333;padding-top:24px}
 @media(max-width:650px){h1{font-size:36px}p{font-size:17px}article{padding:36px 0}}
 </style>
-</head>
+<link rel="stylesheet" href="bifrost-motion.css"><script defer src="bifrost-motion.js"></script></head>
 <body>
 <main>
 <header><a href="./">Akilesh Yelchuru</a><a href="./#selected-list">&larr; Selected Projects</a></header>
@@ -45,6 +45,7 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
+    if (slug === 'bifrost') document.querySelector('dl').insertAdjacentHTML('beforebegin', '<div class="bifrost-media" data-bifrost="project"><video muted loop playsinline preload="none" poster="assets/BIFROST.webp" aria-label="BIFROST lunar mission architecture animation"></video><img src="assets/BIFROST.webp" alt="BIFROST spacecraft above the Moon" loading="lazy" width="1920" height="1080"></div>');
     for (const step of [-1,1]) {
         const item = projects[(index + step + projects.length) % projects.length];
         const link = document.createElement('a');
