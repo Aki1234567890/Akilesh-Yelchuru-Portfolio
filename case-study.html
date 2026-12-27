@@ -45,6 +45,15 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
+    if (slug === 'hubble-cad') {
+        const track = document.createElement('div');
+        track.id = 'hubble-scroll';
+        const title = document.querySelector('h1');
+        title.after(track);
+        const script = document.createElement('script');
+        script.src = 'hubble-scroll.js';
+        document.body.append(script);
+    }
     if (slug === 'raptor') document.querySelector('dl').insertAdjacentHTML('beforebegin', '<div class="raptor-media" data-raptor="project"><video muted loop playsinline disablepictureinpicture preload="none" aria-label="RAPTOR with illustrative airflow and surface pressure"></video><img src="assets/RAPTOR.webp" loading="lazy" alt="RAPTOR rocket with illustrative airflow and pressure" width="1280" height="720"></div><div class="raptor-note">Illustrative airflow and pressure at Mach 0.30 and 5° incidence. Colors and paths are qualitative. The triangles show the recovered wall surface.</div>');
     if (slug === 'bifrost') document.querySelector('dl').insertAdjacentHTML('beforebegin', '<div class="bifrost-media" data-bifrost="project"><video muted loop playsinline preload="none" poster="assets/BIFROST.webp" aria-label="BIFROST lunar mission architecture animation"></video><img src="assets/BIFROST.webp" alt="BIFROST spacecraft above the Moon" loading="lazy" width="1920" height="1080"></div>');
     for (const step of [-1,1]) {
