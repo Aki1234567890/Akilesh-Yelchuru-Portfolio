@@ -27,3 +27,6 @@
 .capability-project:hover h2 {color:#ff9146;}
 @media(max-width:1100px){.capabilities-five[data-layout] {grid-template-columns:repeat(2,minmax(0,1fr));}.capabilities-five[data-layout] .motion-card {grid-column:span 1;}.capabilities-five[data-layout] .motion-card:last-child {grid-column:1/-1;}}
 @media(max-width:700px){.capabilities-five[data-layout]{grid-template-columns:minmax(0,1fr);}.capabilities-five[data-layout] .motion-card{grid-column:1/-1;min-height:490px;}.capabilities-five .motion-project-copy h2{font-size:26px;}.capability-page h1{font-size:34px;}}
+
+/* Keep the two-column tablet grid from gaining an implicit third track. */
+@media (min-width:701px) and (max-width:1100px){.capabilities-five[data-layout="b"] .motion-card:nth-child(4){grid-column:span 1;}}

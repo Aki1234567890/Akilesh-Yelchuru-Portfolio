@@ -1,0 +1,11 @@
+.raptor-media {position:relative;aspect-ratio:16/9;width:100%}
+[data-raptor="card"] {position:absolute;inset:0 0 50%;aspect-ratio:auto}
+.raptor-media video,.raptor-media img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.raptor-media video {opacity:0}
+.raptor-media.playing video {opacity:1}
+.raptor-media.playing img {visibility:hidden}
+@media(prefers-reduced-motion:reduce){.raptor-media.playing video{opacity:0}.raptor-media.playing img{visibility:visible}}
+
+.raptor-note{font:400 13px/1.42 Arial,sans-serif;color:#b1bac2;margin:12px 0 26px}
+[data-raptor="card"]+.raptor-note{position:absolute;left:0;top:calc(50% - 23px);width:100%;margin:0;text-align:center;font-size:11px;pointer-events:none}
+[data-raptor="card"]{bottom:calc(50% + 15px);pointer-events:none}
