@@ -18,7 +18,10 @@ dl>div{flex:1 1 220px}dd{margin:8px 0 0}
 h2{margin-top:42px;color:#ff9146}p{max-width:68ch;font-size:20px}
 footer{border-top:1px solid #333;padding-top:24px}
 @media(max-width:650px){h1{font-size:36px}p{font-size:17px}article{padding:36px 0}}
+#model-note{font-size:16px;color:#ccc;border-left:2px solid #ff9146;padding-left:16px}
+html:has(#native-viewer[data-modal]){overflow:hidden}
 </style>
+<script type="importmap">{"imports":{"three":"./native/vendor/three.module.min.js"}}</script>
 <link rel="stylesheet" href="bifrost-motion.css"><script defer src="bifrost-motion.js"></script><link rel="stylesheet" href="raptor-motion.css"><script defer src="raptor-motion.js"></script></head>
 <body>
 <main>
@@ -45,14 +48,21 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
-    if (slug === 'hubble-cad') {
-        const track = document.createElement('div');
-        track.id = 'hubble-scroll';
-        const title = document.querySelector('h1');
-        title.after(track);
-        const script = document.createElement('script');
-        script.src = 'hubble-scroll.js';
-        document.body.append(script);
+    if (['hubble-cad', 'lunabotics', 'vise'].includes(slug)) {
+        const host = document.createElement('div');
+        host.id = 'native-viewer';
+        document.querySelector('main').id = 'project';
+        document.body.prepend(host);
+        if (slug === 'vise') {
+            const note = document.createElement('p');
+            note.id = 'model-note';
+            note.textContent = 'The interactive model is a proportional reconstruction from 13 original Creo drawing sheets. The original CAD assembly was unavailable. Thread pitch, fits, edge radii and metal finishes are illustrative.';
+            document.getElementById('overview').after(note);
+        }
+        import('./native/' + slug + '.js').catch(error => {
+            host.remove();
+            console.error('Assembly unavailable', error);
+        });
     }
     if (slug === 'raptor') document.querySelector('dl').insertAdjacentHTML('beforebegin', '<div class="raptor-media" data-raptor="project"><video muted loop playsinline disablepictureinpicture preload="none" aria-label="RAPTOR with illustrative airflow and surface pressure"></video><img src="assets/RAPTOR.webp" loading="lazy" alt="RAPTOR rocket with illustrative airflow and pressure" width="1280" height="720"></div><div class="raptor-note">Illustrative airflow and pressure at Mach 0.30 and 5° incidence. Colors and paths are qualitative. The triangles show the recovered wall surface.</div>');
     if (slug === 'bifrost') document.querySelector('dl').insertAdjacentHTML('beforebegin', '<div class="bifrost-media" data-bifrost="project"><video muted loop playsinline preload="none" poster="assets/BIFROST.webp" aria-label="BIFROST lunar mission architecture animation"></video><img src="assets/BIFROST.webp" alt="BIFROST spacecraft above the Moon" loading="lazy" width="1920" height="1080"></div>');
