@@ -49,6 +49,16 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
+    if (slug === 'orbit-optimization') {
+        const orbit = document.createElement('div');
+        orbit.id = 'orbit-viewer';
+        document.querySelector('main').id = 'project';
+        document.body.prepend(orbit);
+        import('./native/orbit-optimization.js').catch(error => {
+            orbit.remove();
+            console.error('Orbit viewer unavailable', error);
+        });
+    }
     if (slug === 'vex-u-robotics') {
         const explore = document.createElement('a');
         explore.href = '?id=vex-u-over-under';
