@@ -20,6 +20,7 @@ footer{border-top:1px solid #333;padding-top:24px}
 @media(max-width:650px){h1{font-size:36px}p{font-size:17px}article{padding:36px 0}}
 #model-note{font-size:16px;color:#ccc;border-left:2px solid #ff9146;padding-left:16px}
 html:has(#native-viewer[data-modal]){overflow:hidden}
+html:has(#raptor-uav[data-modal]){overflow:hidden}
 </style>
 <script type="importmap">{"imports":{"three":"./native/vendor/three.module.min.js"}}</script>
 <link rel="stylesheet" href="bifrost-motion.css"><script defer src="bifrost-motion.js"></script><link rel="stylesheet" href="raptor-motion.css"><script defer src="raptor-motion.js"></script></head>
@@ -49,6 +50,16 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
+    if (slug === 'raptor') {
+        const host = document.createElement('div');
+        host.id = 'raptor-uav';
+        document.body.prepend(host);
+        document.querySelector('main').id = 'project';
+        import('./native/raptor-uav.js').catch(error => {
+            host.remove();
+            console.error('RAPTOR UAV unavailable', error);
+        });
+    }
     if (slug === 'orbit-optimization') {
         const orbit = document.createElement('div');
         orbit.id = 'orbit-viewer';
