@@ -84,27 +84,27 @@ const projectDetails = {
     },
     vex: {
         kicker: '03 / Robotics Integration',
-        title: 'VEX U Robotics Spin Up Dual Flywheel Shooter Robot',
-        summary: 'Built a VEX U Spin Up competition robot focused on intake speed, dual-flywheel shooting, autonomous scoring, and integrated competition-ready subsystems.',
+        title: 'VEX U Over Under (2023–2024)',
+        summary: 'PNTHR built two robots for VEX U Over Under. The wide chassis uses a low front intake to collect Triballs. High Roller carries its rollers on a raised mast. Both robots use climbing arms for endgame elevation.',
         shape: 'depth-robot',
         timeline: '2023 — 2024',
-        tags: ['Fusion 360', 'Flywheel Shooter', 'Intake', 'Odometry', 'PID'],
-        overview: 'Built a VEX U Spin Up competition robot with a focus on fast intake behavior, dual-flywheel shooting consistency, autonomous scoring, and integration between drivetrain, shooter, controls, and mechanical packaging.',
+        tags: ['Fusion 360', 'Endgame elevation', 'Intake', 'Odometry', 'PID'],
+        overview: 'The wide robot collects Triballs with rollers across its front edge. High Roller positions the roller shaft above the chassis on two braced uprights. Both robots use geared climbing arms to engage the elevation bar.',
         technical: [
-            'Led mechanical design and CAD of multiple intake and dual-flywheel shooter iterations.',
-            'Integrated drivetrain, intake, and shooter subsystems into a competition-ready robot architecture.',
+            'Led mechanical design and CAD of the intake mechanisms.',
+            'Integrated drivetrain, rollers and climbing mechanisms with the chassis and controls.',
             'Improved reliability through rapid prototyping, subsystem testing, competition debugging, and iteration.',
             'Worked across odometry, PID tuning, mechanical constraints, and practical field performance.'
         ],
         details: [
-            'The robot centered on a dual-flywheel scoring system, disk intake consistency, drivetrain packaging, and rapid iteration under competition pressure. Design work connected CAD, mechanism layout, shooter geometry, and integration with controls constraints.',
-            'Iteration focused on balancing shooting consistency, intake reliability, serviceability, and competition readiness. The project demonstrates practical debugging and subsystem integration rather than isolated CAD modeling.'
+            'The red gears turn the climbing arms into position. When an arm bears on the elevation bar, the bar supports the chassis through the arm pivot. The competition photographs show both robots suspended above the field.',
+            'The two layouts place different demands on the frame. The wide chassis supports the intake near the drive rails, while diagonal stays brace the raised roller mast on High Roller.'
         ],
         data: [
             'Controls work included autonomous scoring logic, drivetrain response, odometry awareness, and PID tuning for more repeatable mechanism behavior.',
-            'Useful performance metrics include shooter consistency, intake cycle time, drivetrain repeatability, and subsystem failure points found during field testing.'
+            'The models are photographic reconstructions. The photographs show the arm pivots and gears but do not establish the internal gearing or how the arms hold position.'
         ],
-        tools: ['Fusion 360', 'Mechanical design', 'Robot drivetrain integration', 'Flywheel shooter design', 'Intake mechanisms', 'PID control tuning', 'Odometry', 'Rapid prototyping'],
+        tools: ['Fusion 360', 'Mechanical design', 'Robot drivetrain integration', 'Climbing arm integration', 'Intake mechanisms', 'PID control tuning', 'Odometry', 'Rapid prototyping'],
         links: [{ label: 'LowInertia Portfolio', href: 'https://lowinertia.com/portfolio/akileshyelchuru' }]
     },
     rocket: {
@@ -167,6 +167,8 @@ const aliases = {
     'high-performance-glider-design-fabrication': 'glider',
     vex: 'vex',
     robot: 'vex',
+    'vex-u-over-under': 'vex',
+    'vex-u-over-under-2023-2024': 'vex',
     'vex-u-robotics-spin-up-dual-flywheel-shooter-robot': 'vex',
     rocket: 'rocket',
     'l1-high-power-rocket-project': 'rocket',

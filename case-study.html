@@ -37,7 +37,8 @@ html:has(#native-viewer[data-modal]){overflow:hidden}
 </main>
 <script src="project-records.js"></script>
 <script>
-const slug = new URLSearchParams(location.search).get('id');
+const requestedId = new URLSearchParams(location.search).get('id');
+const slug = requestedId === 'vex-u-spin-up' ? 'vex-u-over-under' : requestedId;
 const index = projects.findIndex(item => item.key === slug);
 if (index >= 0) {
     const project = projects[index];
@@ -48,6 +49,18 @@ if (index >= 0) {
         document.getElementById(field).textContent = project[field];
     }
     document.querySelector('section').hidden = false;
+    if (slug === 'vex-u-robotics') {
+        const explore = document.createElement('a');
+        explore.href = '?id=vex-u-over-under';
+        explore.textContent = 'Explore both PNTHR robots and watch the endgame →';
+        document.getElementById('overview').after(explore);
+    }
+    if (slug === 'vex-u-over-under') {
+        const viewer = document.createElement('div');
+        viewer.id = 'pnthr-viewer';
+        document.body.prepend(viewer);
+        import('./native/vex-u-over-under.js').catch(error => console.error('PNTHR', error));
+    }
     if (['hubble-cad', 'lunabotics', 'vise'].includes(slug)) {
         const host = document.createElement('div');
         host.id = 'native-viewer';

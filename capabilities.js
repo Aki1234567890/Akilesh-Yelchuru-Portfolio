@@ -17,7 +17,7 @@ const assignments = {
     'nar-l1': {testing:'Preflight verification, physical flight and recovery',cad:'Rocket fabrication and mechanical assembly'},
     'self-balancing-rocket': {controls:'Inertial sensing and embedded feedback',cad:'Electromechanical actuator and vehicle design'},
     'vex-u-robotics': {cad:'Mechanism packaging and competitive robot design',testing:'Reliability and maintainability in competition hardware'},
-    'vex-u-spin-up': {cad:'Mobility, intake and scoring mechanism integration',testing:'Subsystem testing and competition iteration'},
+    'vex-u-over-under': {cad:'Drivetrain, Triball handling and climbing arm integration',testing:'Subsystem testing and competition iteration'},
     'hubble-cad': {cad:'Parametric component modeling and hierarchical assemblies'},
     'vise': {cad:'Threaded actuation, guided translation and workholding interfaces'},
     'virtual-motor': {simulation:'Proposed performance estimation and uncertainty propagation'}

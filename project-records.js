@@ -81,19 +81,19 @@ const projects = [
   },
   {
     "key": "vex-u-robotics",
-    "title": "VEX U Robotics",
+    "title": "VEX U Over Under (2023–2024)",
     "role": "Mechanical Systems Engineer",
     "org": "Florida Tech collegiate robotics",
     "status": "Competitive hardware development",
-    "overview": "Competitive robotics requires mechanical, electrical and software systems to perform repeated tasks under size, actuator, game-rule, power and maintenance constraints. Reliability, maintainability, packaging and repair speed are central in competition."
+    "overview": "PNTHR built two robots for VEX U Over Under. The wide chassis uses a low front intake to collect Triballs. High Roller carries its rollers on a raised mast. Both robots use climbing arms for endgame elevation. The models are proportional reconstructions based on competition photographs."
   },
   {
-    "key": "vex-u-spin-up",
-    "title": "VEX Spin Up",
+    "key": "vex-u-over-under",
+    "title": "VEX U Over Under · Mechanisms (2023–2024)",
     "role": "Mechanical Designer and Systems Integrator",
     "org": "VEX competition robotics",
-    "status": "Competition hardware; dates to confirm",
-    "overview": "The competition robot integrates mobility, object collection, transfer and scoring mechanisms within a shared match environment. Repeated contact, loading and limited repair time require integrated performance, reliability and maintainability."
+    "status": "Competition hardware · 2023–2024",
+    "overview": "The two PNTHR robots use different roller layouts to handle Triballs. The red gears turn the climbing arms into position. When an arm bears on the elevation bar, the bar supports the chassis through the arm pivot. The competition photographs show both robots suspended above the field."
   },
   {
     "key": "hubble-cad",

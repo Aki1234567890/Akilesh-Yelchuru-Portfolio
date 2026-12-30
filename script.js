@@ -11,8 +11,8 @@ const projectData = [
         shape: 'depth-glider'
     },
     {
-        title: 'VEX U Shooter Robot',
-        description: 'The scene shifts from flight surfaces to mechanism packaging, flywheel motion, intake flow, and competition-ready subsystem integration.',
+        title: 'VEX U Over Under (2023–2024)',
+        description: 'PNTHR used a low intake and a raised roller bank on two robots built for Triball handling and endgame elevation.',
         tags: ['Robotics', 'Mechanisms', 'Controls'],
         shape: 'depth-robot'
     },
@@ -164,8 +164,8 @@ const responses = [
         text: 'Simulation & Analysis includes glider aerodynamics and rocket stability work. CAD & Mechanical Design covers aircraft geometry; Testing & Validation covers documented physical testing.'
     },
     {
-        keywords: ['robot', 'vex', 'shooter', 'flywheel'],
-        text: 'The VEX U Shooter Robot is the main robotics project. It highlights dual-flywheel shooting, intake design, drivetrain integration, and mechanical iteration.'
+        keywords: ['robot', 'vex', 'triball', 'over under', 'pnthr', 'climbing arm'],
+        text: 'VEX U Over Under (2023–2024) features both PNTHR robots. Compare their drivetrains, Triball rollers and climbing arms.'
     },
     {
         keywords: ['systems', 'mission', 'nasa', 'requirements'],
