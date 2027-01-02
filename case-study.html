@@ -60,6 +60,15 @@ if (index >= 0) {
             console.error('RAPTOR UAV unavailable', error);
         });
     }
+    if (slug === 'adcs') {
+        const host = document.createElement('div');
+        host.id = 'legion-viewer';
+        document.body.prepend(host);
+        import('./native/adcs.js').catch(error => {
+            host.remove();
+            console.error('Legion 1 unavailable', error);
+        });
+    }
     if (slug === 'orbit-optimization') {
         const orbit = document.createElement('div');
         orbit.id = 'orbit-viewer';
